@@ -3,83 +3,104 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-    <title>im.raphou | Gestor Pro</title>
+    <title>im.raphou | Admin</title>
     <style>
-        :root { --red: #ff3e3e; --bg: #000; --card: #121212; --gray: #888; }
-        body { font-family: -apple-system, BlinkMacSystemFont, sans-serif; background: var(--bg); color: #fff; display: flex; justify-content: center; padding: 15px; margin: 0; }
-        .app { width: 100%; max-width: 420px; background: var(--card); padding: 25px; border-radius: 24px; border: 1px solid #222; box-sizing: border-box; }
-        h1 { font-size: 1rem; color: var(--red); letter-spacing: 3px; text-align: center; margin-bottom: 25px; text-transform: uppercase; }
-        label { display: block; font-size: 0.7rem; color: var(--gray); margin-bottom: 6px; font-weight: bold; letter-spacing: 1px; }
-        input, select { width: 100%; padding: 14px; background: #1a1a1a; border: 1px solid #333; color: #fff; border-radius: 12px; margin-bottom: 20px; font-size: 1rem; box-sizing: border-box; }
-        .grid { display: grid; grid-template-columns: 1fr 1fr; gap: 15px; }
-        button { width: 100%; padding: 16px; border-radius: 12px; border: none; font-weight: 800; font-size: 1rem; cursor: pointer; transition: 0.2s; text-transform: uppercase; }
-        .btn-calc { background: #fff; color: #000; margin-bottom: 12px; }
-        .btn-ws { background: #25D366; color: white; display: none; text-decoration: none; text-align: center; line-height: 50px; height: 50px; border-radius: 12px; }
-        #res { text-align: center; font-size: 2.2rem; margin: 20px 0; color: var(--red); font-weight: 900; }
+        :root { --red: #ff3e3e; --bg: #050505; --card: #121212; }
+        body { font-family: -apple-system, sans-serif; background: var(--bg); color: #fff; margin: 0; display: flex; justify-content: center; }
+        
+        .app { width: 100%; max-width: 400px; padding: 20px; box-sizing: border-box; }
+        
+        /* Contenedor de la Foto/Logo */
+        .profile-header {
+            text-align: center;
+            margin-bottom: 20px;
+        }
+        .profile-img {
+            width: 80px;
+            height: 80px;
+            border-radius: 50%;
+            border: 2px solid var(--red);
+            object-fit: cover;
+            margin-bottom: 10px;
+            box-shadow: 0 0 15px rgba(255, 62, 62, 0.3);
+        }
+
+        .card { background: var(--card); padding: 25px; border-radius: 25px; border: 1px solid #222; }
+        h1 { font-size: 0.9rem; letter-spacing: 3px; color: #fff; margin: 0 0 20px 0; text-transform: uppercase; text-align: center; }
+        
+        label { display: block; font-size: 0.7rem; color: #666; margin-bottom: 5px; font-weight: bold; }
+        input, select { width: 100%; padding: 12px; background: #1a1a1a; border: 1px solid #333; color: #fff; border-radius: 12px; margin-bottom: 15px; font-size: 1rem; box-sizing: border-box; outline: none; }
+        
+        .grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+        
+        button { width: 100%; padding: 15px; border-radius: 12px; border: none; font-weight: bold; font-size: 1rem; transition: 0.2s; }
+        .btn-calc { background: var(--red); color: white; margin-top: 10px; }
+        .btn-ws { background: #25D366; color: white; display: none; text-decoration: none; text-align: center; line-height: 50px; margin-top: 10px; }
+        
+        #res { text-align: center; font-size: 2rem; margin: 15px 0; font-weight: 900; color: #fff; }
     </style>
+    <link rel="apple-touch-icon" href="annamed.jpg">
+
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <meta name="apple-mobile-web-app-title" content="im.raphou">
+
+<link rel="apple-touch-startup-image" href="unnamed.jpg">
 </head>
 <body>
 
 <div class="app">
-    <h1>IM.RAPHOU // PRICING</h1>
-    
-    <label>CATEGORÍA DEL EVENTO</label>
-    <select id="categoria">
-        <option value="50">Discoteca / Club (Hora)</option>
-        <option value="60">Concierto / Evento Cultural (Hora)</option>
-        <option value="80">Sesión Aire Libre (Pack)</option>
-        <option value="120">Sesión Estudio (Pack)</option>
-        <option value="500">Boda / Evento Social (Desde)</option>
-        <option value="70">Otros Eventos (Hora)</option>
-    </select>
-
-    <div class="grid">
-        <div>
-            <label>HORAS / CANT.</label>
-            <input type="number" id="cant" value="1">
-        </div>
-        <div>
-            <label>KM DESPLAZAM.</label>
-            <input type="number" id="km" value="0">
-        </div>
+    <div class="profile-header">
+        <img src="unnamed.jpg" alt="im.raphou" class="profile-img">
+        <h1>IM.RAPHOU</h1>
     </div>
 
-    <label>EXTRAS DE VÍDEO (ADOBE CC)</label>
-    <select id="video">
-        <option value="0">Solo Fotografía</option>
-        <option value="70">Reel / Promo (VN/CapCut)</option>
-        <option value="150">Aftermovie Pro (Premiere)</option>
-    </select>
+    <div class="card">
+        <label>TIPO DE TRABAJO</label>
+        <select id="categoria">
+            <option value="50">Discoteca / Club (Hora)</option>
+            <option value="60">Concierto / Evento (Hora)</option>
+            <option value="85">Sesión Exterior (Pack)</option>
+            <option value="125">Sesión Estudio (Pack)</option>
+            <option value="550">Boda (Base)</option>
+        </select>
 
-    <label>EQUIPO ESPECIAL</label>
-    <select id="gear">
-        <option value="0">Canon RP + 50mm (Básico)</option>
-        <option value="30">Gimbal Scorp 2 + Doble Cámara</option>
-        <option value="50">Kit Iluminación Estudio</option>
-    </select>
+        <div class="grid">
+            <div>
+                <label>HORAS / CANT.</label>
+                <input type="number" id="cant" value="1">
+            </div>
+            <div>
+                <label>KM</label>
+                <input type="number" id="km" value="0">
+            </div>
+        </div>
 
-    <button class="btn-calc" onclick="calc()">Calcular Presupuesto</button>
-    
-    <div id="res">0€</div>
+        <label>EXTRA VÍDEO</label>
+        <select id="video">
+            <option value="0">No (Solo Fotos)</option>
+            <option value="75">Reel / Promo (VN)</option>
+            <option value="160">Aftermovie Pro (Premiere)</option>
+        </select>
 
-    <a id="ws" class="btn-ws" href="#" target="_blank">Enviar por WhatsApp</a>
+        <div id="res">0€</div>
+
+        <button class="btn-calc" onclick="calc()">Calcular</button>
+        <a id="ws" class="btn-ws" href="#" target="_blank">Enviar WhatsApp</a>
+    </div>
 </div>
 
 <script>
 function calc() {
     const base = parseFloat(document.getElementById('categoria').value);
     const cant = parseFloat(document.getElementById('cant').value);
-    const km = parseFloat(document.getElementById('km').value) * 0.30; // 0.30€/km
+    const km = parseFloat(document.getElementById('km').value) * 0.35;
     const video = parseFloat(document.getElementById('video').value);
-    const gear = parseFloat(document.getElementById('gear').value);
     
-    const total = (base * cant) + km + video + gear;
+    const total = (base * cant) + km + video;
     document.getElementById('res').innerText = total.toFixed(0) + "€";
     
     const catText = document.getElementById('categoria').options[document.getElementById('categoria').selectedIndex].text;
-    const gearText = gear > 0 ? `%0A- Equipo: ${document.getElementById('gear').options[document.getElementById('gear').selectedIndex].text}` : "";
-    const videoText = video > 0 ? `%0A- Vídeo: ${document.getElementById('video').options[document.getElementById('video').selectedIndex].text}` : "";
-
     const msg = `Hola! Soy Raphaël Muller (im.raphou). Aquí tienes el presupuesto para tu evento:%0A%0A` +
                 `*Servicio:* ${catText}%0A` +
                 `*Cobertura:* ${cant} Hora/s${videoText}${gearText}%0A%0A` +
