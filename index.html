@@ -95,15 +95,17 @@ function calc() {
     const base = parseFloat(document.getElementById('categoria').value);
     const cant = parseFloat(document.getElementById('cant').value);
     const km = parseFloat(document.getElementById('km').value) * 0.35;
-    const video = parseFloat(document.getElementById('video').value);
+    const videoValue = parseFloat(document.getElementById('video').value);
     
-    const total = (base * cant) + km + video;
+    const total = (base * cant) + km + videoValue;
     document.getElementById('res').innerText = total.toFixed(0) + "€";
     
     const catText = document.getElementById('categoria').options[document.getElementById('categoria').selectedIndex].text;
+    const videoText = videoValue > 0 ? `%0A*Extra vídeo:* ${document.getElementById('video').options[document.getElementById('video').selectedIndex].text}` : "";
+
     const msg = `Hola! Soy Raphaël Muller (im.raphou). Aquí tienes el presupuesto para tu evento:%0A%0A` +
                 `*Servicio:* ${catText}%0A` +
-                `*Cobertura:* ${cant} Hora/s${videoText}${gearText}%0A%0A` +
+                `*Cobertura:* ${cant} Hora/s${videoText}%0A%0A` +
                 `*TOTAL ESTIMADO: ${total.toFixed(0)}€*%0A%0A` +
                 `¿Te cuadra para cerrar la fecha?`;
     
